@@ -6,6 +6,8 @@ Aplicação full stack pequena: você digita o endereço de um servidor de Minec
 
 O backend consulta a API pública [mcsrvstat.us](https://mcsrvstat.us), guarda o resultado em cache no Redis por 5 minutos e devolve uma resposta simplificada para o front.
 
+> **Professor:** o passo a passo para rodar e os exemplos para testar estão em [guia-professor/](guia-professor/README.md).
+
 <!-- Coloque aqui o print da tela -->
 ![Print da tela](docs/print.png)
 
