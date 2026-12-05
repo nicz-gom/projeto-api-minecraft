@@ -1,0 +1,15 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      REDIS_URL: redis://redis:6379
+      MCSRVSTAT_BASE_URL: https://api.mcsrvstat.us/3
+      CACHE_TTL_SEGUNDOS: 300
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
