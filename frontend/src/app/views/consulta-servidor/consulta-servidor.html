@@ -1,0 +1,34 @@
+<main class="pagina">
+  <header>
+    <h1>Status de servidores Minecraft</h1>
+    <p class="subtitulo">Digite o endereço de um servidor Java para ver se ele está online.</p>
+  </header>
+
+  <!-- Usar um <form> faz o Enter consultar também. -->
+  <form class="busca" (submit)="$event.preventDefault(); consultar()">
+    <input
+      #campo
+      type="text"
+      placeholder="ex.: hypixel.net"
+      aria-label="Endereço do servidor"
+      [value]="endereco()"
+      (input)="endereco.set(campo.value)"
+    />
+    <button type="submit" [disabled]="carregando() || !endereco().trim()">
+      {{ carregando() ? 'Consultando…' : 'Consultar' }}
+    </button>
+  </form>
+
+  <p class="exemplo">
+    Exemplo:
+    <button type="button" class="atalho" (click)="consultar('hypixel.net')">hypixel.net</button>
+  </p>
+
+  @if (erro(); as mensagem) {
+    <p class="erro" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (resultado(); as status) {
+    <app-servidor-card [status]="status" />
+  }
+</main>

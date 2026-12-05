@@ -1,11 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { ConsultaServidor } from './views/consulta-servidor/consulta-servidor';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [ConsultaServidor],
+  template: '<app-consulta-servidor />',
 })
-export class App {
-  protected readonly title = signal('frontend');
-}
+export class App {}

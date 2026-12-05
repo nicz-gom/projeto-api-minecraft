@@ -1,1 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --fundo: #f4f5f7;
+  --fundo-card: #ffffff;
+  --fundo-neutro: #eef0f3;
+  --fundo-verde: #e3f6e8;
+  --fundo-erro: #fdecec;
+  --texto: #1d2129;
+  --texto-suave: #5f6673;
+  --borda: #d9dde3;
+  --destaque: #2f6fdb;
+  --verde: #1d7a3a;
+  --vermelho: #b42318;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #15171c;
+    --fundo-card: #1e2128;
+    --fundo-neutro: #272b33;
+    --fundo-verde: #17331f;
+    --fundo-erro: #3a1c1c;
+    --texto: #e6e8eb;
+    --texto-suave: #9aa1ad;
+    --borda: #333844;
+    --destaque: #5b8def;
+    --verde: #5fd383;
+    --vermelho: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}

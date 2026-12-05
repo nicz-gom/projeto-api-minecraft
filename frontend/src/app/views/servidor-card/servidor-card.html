@@ -1,0 +1,38 @@
+@let s = status();
+
+<article class="card">
+  <div class="topo">
+    <img class="icone" [src]="s.icone ?? iconePadrao" alt="Ícone do servidor" width="64" height="64" />
+
+    <div class="titulo">
+      <h2>{{ s.endereco }}</h2>
+      <div class="selos">
+        <span class="selo" [class.online]="s.online" [class.offline]="!s.online">
+          {{ s.online ? 'Online' : 'Offline' }}
+        </span>
+        @if (s.doCache) {
+          <span class="selo cache">resultado em cache</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (s.online) {
+    <dl class="detalhes">
+      <div>
+        <dt>Versão</dt>
+        <dd>{{ s.versao ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt>Jogadores</dt>
+        <dd>{{ s.jogadores ? s.jogadores.online + ' / ' + s.jogadores.max : '—' }}</dd>
+      </div>
+    </dl>
+
+    @if (s.motd) {
+      <pre class="motd">{{ s.motd }}</pre>
+    }
+  } @else {
+    <p class="aviso-offline">O servidor não respondeu. Ele pode estar desligado ou o endereço pode estar errado.</p>
+  }
+</article>

@@ -1,0 +1,81 @@
+.pagina {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+}
+
+.subtitulo {
+  margin: 0 0 24px;
+  color: var(--texto-suave);
+}
+
+.busca {
+  display: flex;
+  gap: 8px;
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--fundo-card);
+  color: inherit;
+  font: inherit;
+}
+
+.busca input:focus {
+  outline: 2px solid var(--destaque);
+  outline-offset: 1px;
+}
+
+.busca button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--destaque);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.busca button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.exemplo {
+  margin: 12px 0 24px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.atalho {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--destaque);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.erro {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--fundo-erro);
+  color: var(--vermelho);
+}
+
+@media (max-width: 480px) {
+  .busca {
+    flex-direction: column;
+  }
+}
